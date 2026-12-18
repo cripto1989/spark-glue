@@ -1,0 +1,32 @@
+{
+  "name": "aws-glue-libs-6.0",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "hadoop",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/hadoop/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/home/hadoop/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "Continue.continue",
+        "akamud.vscode-theme-onedark",
+        "johnpapa.vscode-peacock",
+        "mshdinsight.azure-hdinsight"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "mounts": [
+    "source=${localEnv:USERPROFILE}/.aws,target=/home/hadoop/.aws,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "AWS_REGION": "us-east-1"
+  }
+}
